@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHAOS STUDIOS — Film HQ</title>
+<style>
+:root{color-scheme:dark;--bg:#101016;--panel:#1b1b26;--muted:#aaa7bb;--ink:#f7f3ff;--pink:#ff6fae;--gold:#ffd166;--line:#343342}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#34203d 0,transparent 35%),var(--bg);color:var(--ink);font:16px/1.5 system-ui, sans-serif}
+header{padding:34px 6vw 24px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--gold);letter-spacing:.18em;font-size:.75rem;font-weight:700}
+h1{font-size:clamp(2.2rem,7vw,4.5rem);line-height:1;margin:12px 0}.sub{color:var(--muted);max-width:650px}
+nav{display:flex;gap:9px;flex-wrap:wrap;padding:16px 6vw;background:#15151e;position:sticky;top:0;z-index:2}
+button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 15px;border-radius:999px;cursor:pointer;font:inherit}button.active,button:hover{background:var(--pink);color:#180d16;border-color:var(--pink)}
+main{max-width:1100px;margin:auto;padding:28px 6vw 70px}.panel{display:none}.panel.active{display:block}
+h2{font-size:1.7rem;margin:0 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.card h3{margin:0 0 6px;color:var(--gold)}
+.tag{color:var(--pink);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+textarea{width:100%;min-height:140px;background:#11111a;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;margin-top:10px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}input[type=checkbox]{accent-color:var(--pink);margin-top:5px;transform:scale(1.2)}
+.progress{height:9px;background:#343342;border-radius:9px;overflow:hidden;margin:14px 0}.bar{height:100%;width:0;background:var(--pink);transition:width .2s}
+footer{border-top:1px solid var(--line);padding:20px 6vw;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">INDEPENDENT FILMMAKING • CREATIVE HQ</div><h1>CHAOS STUDIOS</h1><p class="sub">A little organisation for big-screen chaos. Your home base for <strong>THE HOTEL THAT CHECKED YOU OUT</strong>.</p></header>
+<nav>
+<button class="active" data-tab="home">Studio</button><button data-tab="cast">Character room</button><button data-tab="story">Story room</button><button data-tab="tracker">Production tracker</button>
+</nav>
+<main>
+<section id="home" class="panel active"><div class="tag">Current production</div><h2>THE HOTEL THAT CHECKED YOU OUT</h2><p class="muted">A 20-minute absurd comedy mystery. Five strangers inherit a luxury hotel demolished years ago… except the hotel is very much open.</p><div class="grid"><article class="card"><h3>Our mission</h3><p>Make it funny, mysterious, visually consistent, and full of clues that make the final twist feel earned.</p></article><article class="card"><h3>Creative rule</h3><p>Funny, readable facial expressions. No glitchy faces, no random costume changes, no exaggerated rubbery acting.</p></article><article class="card"><h3>Production order</h3><p>Approve character looks → lock screenplay and continuity → storyboard → create shots → voices and edit.</p></article></div></section>
+<section id="cast" class="panel"><div class="tag">Meet the chaos</div><h2>Character room</h2><p class="muted">These are our approved starting descriptions. Keep each character's face, hair and outfit consistent in every shot.</p><div class="grid">
+<article class="card"><h3>Madam Beatrice</h3><p>Dramatic 55-year-old African woman. Purple pantsuit, large glasses, gold earrings. Self-appointed boss of absolutely everything.</p></article>
+<article class="card"><h3>Reginald</h3><p>Nervous British accountant. Green suit, tiny moustache, and a talent for lying when the truth would be easier.</p></article>
+<article class="card"><h3>Tiffany</h3><p>Glamorous wannabe celebrity. Orange curls, yellow outfit. Treats every disaster like her reality show.</p></article>
+<article class="card"><h3>Uncle Bob</h3><p>Tiny elderly man with a huge white beard. Claims he is 103. Nobody has asked for proof twice.</p></article>
+<article class="card"><h3>Miss Pearl</h3><p>Deadpan receptionist in a pink uniform. Knows everything, says very little, and is never surprised.</p></article>
+</div></section>
+<section id="story" class="panel"><div class="tag">Continuity notebook</div><h2>Story room</h2><p class="muted">Three-act spine — we’ll expand this into the complete screenplay before production.</p><div class="grid">
+<article class="card"><h3>Act I · The inheritance</h3><p>Five strangers receive the same impossible inheritance and arrive at a hotel that should not exist.</p></article>
+<article class="card"><h3>Act II · The hotel rules</h3><p>Impossible floors, suspicious staff, strange guests, and clues that connect the five heirs.</p></article>
+<article class="card"><h3>Act III · The checkout</h3><p>The mystery turns inside out. The twist surprises us, but the clues were there all along.</p></article>
+</div><h3>Creative notes</h3><textarea id="notes" placeholder="Write ideas, clues, scene changes and continuity decisions here..."></textarea><p><button id="saveNotes">Save notes</button> <span id="saveStatus" class="muted" aria-live="polite"></span></p></section>
+<section id="tracker" class="panel"><div class="tag">One step at a time</div><h2>Production tracker</h2><p class="muted">Tick each stage when it is genuinely complete.</p><div class="progress"><div class="bar" id="bar"></div></div><p id="count" class="muted">0 of 8 complete</p><div id="tasks"></div></section>
+</main>
+<footer>CHAOS STUDIOS • Make a little chaos. Tell a great story.</footer>
+<script>
+const tabs=[...document.querySelectorAll('[data-tab]')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));}));
+const tasks=['Approve Beatrice’s character design','Approve Reginald’s character design','Approve Tiffany’s character design','Approve Uncle Bob’s character design','Approve Miss Pearl’s character design','Lock screenplay and continuity','Create storyboard and shot list','Produce, voice and edit the film'];
+const saved=JSON.parse(localStorage.getItem('chaosTasks')||'[]');
+const holder=document.getElementById('tasks');
+tasks.forEach((t,i)=>{const row=document.createElement('label');row.className='task';const box=document.createElement('input');box.type='checkbox';box.checked=!!saved[i];box.addEventListener('change',update);const span=document.createElement('span');span.textContent=t;row.append(box,span);holder.append(row);});
+function update(){const values=[...holder.querySelectorAll('input')].map(x=>x.checked);localStorage.setItem('chaosTasks',JSON.stringify(values));const n=values.filter(Boolean).length;document.getElementById('count').textContent=n+' of 8 complete';document.getElementById('bar').style.width=(n/8*100)+'%';}
+update();
+const notes=document.getElementById('notes');notes.value=localStorage.getItem('chaosNotes')||'';
+document.getElementById('saveNotes').addEventListener('click',()=>{localStorage.setItem('chaosNotes',notes.value);document.getElementById('saveStatus').textContent='Saved in this browser ✓';});
+</script>
+</body></html>
